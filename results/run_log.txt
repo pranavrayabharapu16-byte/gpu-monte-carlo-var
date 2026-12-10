@@ -1,0 +1,18 @@
+Monte Carlo Value-at-Risk — 1000000 paths, seed 42
+Portfolio value: $1000000, 5 assets
+  US large-cap equity     weight 0.30  mu 0.0004  sigma 0.012
+  International equity    weight 0.25  mu 0.0003  sigma 0.018
+  Government bonds        weight 0.20  mu 0.0005  sigma 0.010
+  Corporate bonds         weight 0.15  mu 0.0002  sigma 0.022
+  Commodities             weight 0.10  mu 0.0006  sigma 0.015
+CUDA device: Tesla T4
+[GPU] VaR 95% = $  14772.26   VaR 99% = $  21019.41
+[GPU] CVaR 95% = $  18594.50  CVaR 99% = $  24089.49
+[GPU] mean P&L = $    372.51  stddev = $   9202.82  time = 1.10 ms
+[CPU] VaR 95% = $  14764.82   VaR 99% = $  21043.66
+[CPU] CVaR 95% = $  18602.80  CVaR 99% = $  24164.44
+[CPU] mean P&L = $    373.43  stddev = $   9196.99  time = 130.92 ms
+Speedup (CPU time / GPU kernel time): 118.8x
+Results written to results/var_results.csv
+GPU vs CPU: VaR95 diff 0.05%, VaR99 diff 0.12%
+VERIFICATION: PASS
