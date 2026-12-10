@@ -292,15 +292,19 @@ int main(int argc, char** argv) {
   unsigned long long seed = 42;
   bool force_cpu = false;
   bool verify = false;
+  bool paths_set = false;
+  bool seed_set = false;
   for (int i = 1; i < argc; ++i) {
     if (std::strcmp(argv[i], "--cpu") == 0) {
       force_cpu = true;
     } else if (std::strcmp(argv[i], "--verify") == 0) {
       verify = true;
-    } else if (num_paths == 1000000 && argv[i][0] != '-') {
+    } else if (!paths_set) {
       num_paths = std::atol(argv[i]);
-    } else if (argv[i][0] != '-') {
+      paths_set = true;
+    } else if (!seed_set) {
       seed = std::strtoull(argv[i], nullptr, 10);
+      seed_set = true;
     }
   }
   if (num_paths < 10000) num_paths = 10000;
