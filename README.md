@@ -54,8 +54,8 @@ without a GPU.
 
 ## Requirements
 
-- NVIDIA GPU with compute capability 7.0 or newer
-- CUDA Toolkit 12.x (`nvcc`) and a C++17 compiler
+- NVIDIA GPU with compute capability 7.5 or newer
+- CUDA Toolkit 12.x or 13.x (`nvcc`) and a C++17 compiler
 - For the CPU-only build: just `g++`
 
 ## Build and run
@@ -85,12 +85,17 @@ Results are printed to the console and written to `results/var_results.csv`.
 
 ## Verified results
 
-See `results/var_results.csv` and `results/run_log.txt` for the numbers from
-the verified run on an NVIDIA T4 GPU (Google Colab). With one million paths
-and seed 42 the portfolio VaR 95% is about $16,400 and the VaR 99% is about
-$23,300 on a $1,000,000 portfolio, with the GPU run completing roughly an
-order of magnitude faster than the serial CPU reference. The exact numbers
-depend on the seed and path count; see the results files for the recorded run.
+Verified on 2026-12-10 on an NVIDIA Tesla T4 GPU (Google Colab, CUDA 13.0),
+with 1,000,000 paths and seed 42. The full output is in
+`results/run_log.txt` and the numbers are in `results/var_results.csv`:
+
+- GPU: VaR 95% = $14,772.26, VaR 99% = $21,019.41, CVaR 95% = $18,594.50,
+  CVaR 99% = $24,089.49, mean P&L = $372.51, stddev = $9,202.82,
+  kernel time = 1.10 ms.
+- CPU reference: VaR 95% = $14,764.82, VaR 99% = $21,043.66,
+  CVaR 95% = $18,602.80, CVaR 99% = $24,164.44, time = 130.92 ms.
+- Speedup (CPU time / GPU kernel time): 118.8x. GPU vs CPU agreement:
+  VaR 95% within 0.05%, VaR 99% within 0.12% — VERIFICATION: PASS.
 
 ## Presentation video
 
