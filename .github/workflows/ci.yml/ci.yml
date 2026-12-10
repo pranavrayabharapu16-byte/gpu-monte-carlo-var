@@ -1,0 +1,44 @@
+# CI: build the Monte Carlo VaR program with nvcc and with g++, then run
+# the built-in verification. The GitHub-hosted runners have no GPU, so the
+# GPU-built binary exercises its CPU reference path there; a real GPU run
+# is recorded in results/run_log.txt (see README).
+name: CI
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+    branches: [main]
+
+jobs:
+  build-gpu:
+    runs-on: ubuntu-latest
+    container:
+      image: nvidia/cuda:12.4.1-devel-ubuntu22.04
+    steps:
+      - uses: actions/checkout@v4
+      - name: Install make
+        run: apt-get update && apt-get install -y make g++
+      - name: Build with nvcc
+        run: make
+      - name: Run verification (CPU path, no GPU on the runner)
+        run: ./monte_carlo_var 200000 --verify
+      - name: Upload results CSV
+        uses: actions/upload-artifact@v4
+        with:
+          name: var-results-gpu-build
+          path: results/var_results.csv
+
+  build-cpu:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Build CPU-only with g++
+        run: make cpu
+      - name: Run verification (CPU-only)
+        run: ./monte_carlo_var_cpu 200000 --verify
+      - name: Upload results CSV
+        uses: actions/upload-artifact@v4
+        with:
+          name: var-results-cpu-build
+          path: results/var_results.csv
