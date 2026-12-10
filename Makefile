@@ -2,12 +2,13 @@
 #
 # The .RECIPEPREFIX line lets recipes start with ">" instead of a tab,
 # so this file works when edited in a browser.
+#
+# GPU architectures: sm_75 and newer (CUDA 13 dropped sm_70 / Volta).
 .RECIPEPREFIX = >
 
 NVCC ?= nvcc
 CXX ?= g++
 NVCCFLAGS ?= -O3 -std=c++17 \
-  -gencode arch=compute_70,code=sm_70 \
   -gencode arch=compute_75,code=sm_75 \
   -gencode arch=compute_80,code=sm_80 \
   -gencode arch=compute_86,code=sm_86 \
