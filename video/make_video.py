@@ -74,7 +74,7 @@ def base(title_text, page):
     ax.add_patch(plt.Rectangle((0, 0), W, H, color=BG, zorder=0))
     ax.add_patch(plt.Rectangle((0, 1010), W, 70, color=PANEL, zorder=1))
     ax.add_patch(plt.Rectangle((90, 1000), 120, 8, color=ACCENT, zorder=2))
-    ax.text(90, 940, title_text, color=FG, fontsize=52, fontweight="bold",
+    ax.text(90, 940, title_text, color=FG, fontsize=48, fontweight="bold",
             va="center", ha="left")
     ax.text(90, 48, "Pranav Rayabharapu  \u2022  GPU Specialization Capstone",
             color=GREY, fontsize=20, va="center", ha="left")
@@ -160,7 +160,7 @@ def slide4():
         ("1.", "cuRAND (Philox4x32-10): each thread draws 5 independent standard normals"),
         ("2.", "Multiply by the Cholesky factor L \u2014 correctly correlated asset returns"),
         ("3.", "Portfolio return r = sum of w_i x (mu_i + sigma_i x z_i)"),
-        ("4.", "Thrust sorts 1,000,000 P&L values on the device; VaR / CVaR read off the tail"),
+        ("4.", "Thrust sorts 1,000,000 P&L values; VaR / CVaR read off the tail"),
         ("5.", "Serial CPU reference runs the same simulation for checking + speedup"),
     ]
     y = 830
@@ -186,7 +186,7 @@ def slide5():
     for cmd, note in cmds:
         ax.text(130, y, cmd, color=GREEN, fontsize=28, fontfamily="monospace",
                 va="center", ha="left", zorder=2)
-        ax.text(1050, y, note, color=GREY, fontsize=26, va="center", ha="left", zorder=2)
+        ax.text(1150, y, note, color=GREY, fontsize=26, va="center", ha="left", zorder=2)
         y -= 66
     bullets(ax, [
         ("Single CUDA source file: src/monte_carlo_var.cu", FG),
@@ -198,10 +198,12 @@ def slide5():
 
 
 def slide6():
-    fig, ax = base("Verified results \u2014 Tesla T4, 1,000,000 paths, seed 42", 6)
+    fig, ax = base("Verified results \u2014 Tesla T4", 6)
+    ax.text(110, 875, "1,000,000 paths, seed 42 \u2014 Google Colab", color=GREY,
+            fontsize=26, va="center", ha="left")
     headers = ["", "VaR 95%", "VaR 99%", "CVaR 95%", "CVaR 99%", "Time"]
     xs = [110, 330, 620, 910, 1200, 1520]
-    y = 850
+    y = 800
     for x, h in zip(xs, headers):
         ax.text(x, y, h, color=GREY, fontsize=28, fontweight="bold",
                 va="center", ha="left")
@@ -209,7 +211,7 @@ def slide6():
         ("GPU", ["\\$14,772.26", "\\$21,019.41", "\\$18,594.50", "\\$24,089.49", "1.10 ms"], GREEN),
         ("CPU", ["\\$14,764.82", "\\$21,043.66", "\\$18,602.80", "\\$24,164.44", "130.92 ms"], FG),
     ]
-    y = 760
+    y = 720
     for label, vals, color in data:
         ax.text(110, y, label, color=color, fontsize=30, fontweight="bold",
                 va="center", ha="left")
@@ -217,7 +219,7 @@ def slide6():
             ax.text(x, y, v, color=color, fontsize=30, va="center", ha="left")
         y -= 80
     ax.add_patch(plt.Rectangle((90, 480), 1740, 120, color=PANEL, zorder=1))
-    ax.text(110, 540, "GPU vs CPU agreement: VaR 95% within 0.05%, VaR 99% within 0.12%  \u2014  VERIFICATION: PASS",
+    ax.text(110, 540, "GPU vs CPU agree within 0.05% / 0.12%  \u2014  VERIFICATION: PASS",
             color=GREEN, fontsize=30, fontweight="bold", va="center", ha="left", zorder=2)
     ax.text(110, 380, "Full console log: results/run_log.txt   \u2022   Numbers: results/var_results.csv",
             color=GREY, fontsize=26, va="center", ha="left")
