@@ -1,0 +1,2 @@
+num_paths,seed,device,var95,var99,cvar95,cvar99,mean,stddev,gpu_ms,cpu_ms,speedup
+1000000,42,Tesla T4,14772.26,21019.41,18594.50,24089.49,372.51,9202.82,1.10,130.92,118.82
